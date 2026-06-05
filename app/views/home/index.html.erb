@@ -1,0 +1,12 @@
+<div style="min-height:100vh; background:linear-gradient(135deg, #0f0c29, #302b63, #24243e); display:flex; align-items:center; justify-content:center; font-family:sans-serif;">
+  <div style="text-align:center;">
+    <h1 style="font-size:3em; color:white;">📚 Estimation BD</h1>
+    <p style="color:#a5b4fc; font-size:1.2em; margin-bottom:40px;">Estimation de votre collection de bandes dessinées</p>
+    <form action="/search" method="get">
+      <input type="text" name="q" placeholder="Titre, série, auteur..." style="width:450px; padding:18px; font-size:1.2em; border:none; border-radius:30px 0 0 30px; outline:none;">
+      <button type="submit" style="padding:18px 30px; font-size:1.2em; background:#f59e0b; color:white; border:none; border-radius:0 30px 30px 0; cursor:pointer; font-weight:bold;">🔍 Estimer</button>
+    </form>
+    <p style="margin-top:20px;"><a href="/contact" style="color:#f59e0b; text-decoration:none; font-size:1.1em;">📩 Faire estimer ma collection</a></p>
+    <p style="color:#6b7280; margin-top:30px;"><%= Bd.count %> BD référencées</p>
+  </div>
+</div>

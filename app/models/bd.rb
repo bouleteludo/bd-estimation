@@ -1,0 +1,2 @@
+class Bd < ApplicationRecord
+end
