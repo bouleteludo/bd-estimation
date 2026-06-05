@@ -1,16 +1,35 @@
-<div style="min-height:100vh; background:linear-gradient(135deg, #0f0c29, #302b63, #24243e); font-family:sans-serif; display:flex; align-items:center; justify-content:center; padding:40px;">
-  <div style="max-width:500px; width:100%; background:white; border-radius:20px; padding:40px; box-shadow:0 20px 60px rgba(0,0,0,0.4);">
-    <h1 style="font-size:1.8em; color:#1e1b4b; text-align:center; margin-bottom:10px;">📩 Estimation / Rachat</h1>
-    <p style="text-align:center; color:#6b7280; margin-bottom:30px;">Décrivez votre collection, nous vous répondons sous 24h</p>
+<div style="min-height:100vh; background:linear-gradient(135deg, #0f0c29, #302b63, #24243e); font-family:sans-serif; padding:40px;">
+  <div style="max-width:600px; margin:0 auto; background:white; border-radius:20px; padding:40px; box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+<label style="display:block; text-align:left; color:#4b5563; margin-bottom:5px; font-weight:bold;">📸 Photos de vos BD</label>
+<input type="file" name="photos[]" multiple accept="image/*" style="width:100%; padding:10px; margin-bottom:15px; border:2px solid #e5e7eb; border-radius:10px; box-sizing:border-box;">    <h1 style="font-size:1.8em; color:#1e1b4b; text-align:center;">📩 Demande d'estimation</h1>
+    <p style="text-align:center; color:#6b7280; margin-bottom:30px;">Remplissez ce formulaire, nous vous répondons rapidement</p>
     
-    <form action="/send_contact" method="post">
+    <form action="/send_contact" method="post" enctype="multipart/form-data">
       <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-      <input type="text" name="name" placeholder="Votre nom" required style="width:100%; padding:14px; margin-bottom:15px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em;">
-      <input type="email" name="email" placeholder="Votre email" required style="width:100%; padding:14px; margin-bottom:15px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em;">
-      <textarea name="message" placeholder="Décrivez les BD que vous souhaitez estimer ou vendre..." rows="6" style="width:100%; padding:14px; margin-bottom:20px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; font-family:sans-serif;"></textarea>
-      <button type="submit" style="width:100%; padding:16px; background:#f59e0b; color:white; border:none; border-radius:10px; font-size:1.1em; font-weight:bold; cursor:pointer;">Envoyer</button>
+      
+      <input type="text" name="name" placeholder="Nom et prénom *" required style="width:100%; padding:14px; margin-bottom:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; box-sizing:border-box;">
+      
+      <input type="email" name="email" placeholder="Email *" required style="width:100%; padding:14px; margin-bottom:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; box-sizing:border-box;">
+      
+      <input type="tel" name="phone" placeholder="Téléphone *" required style="width:100%; padding:14px; margin-bottom:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; box-sizing:border-box;">
+      
+      <input type="text" name="address" placeholder="Adresse" style="width:100%; padding:14px; margin-bottom:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; box-sizing:border-box;">
+      
+      <textarea name="message" placeholder="Décrivez votre collection (titres, année, état...)" rows="5" style="width:100%; padding:14px; margin-bottom:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:1em; font-family:sans-serif; box-sizing:border-box;"></textarea>
+      
+      
+      
+      <button type="submit" style="width:100%; padding:16px; background:#f59e0b; color:white; border:none; border-radius:10px; font-size:1.1em; font-weight:bold; cursor:pointer;">Envoyer ma demande</button>
     </form>
-    
-    <a href="/" style="display:block; text-align:center; margin-top:20px; color:#7c3aed; text-decoration:none;">⬅ Retour à l'accueil</a>
+
+    <div style="margin-top:40px; padding:25px; background:#f8fafc; border-radius:14px; text-align:center;">
+      <h3 style="color:#1e1b4b; margin-bottom:15px;">📞 Contact direct</h3>
+      <p style="color:#4b5563;"><strong>Téléphone :</strong> 0615646880</p>
+      <p style="color:#4b5563;"><strong>Email :</strong> ludo172300@gmail.com</p>
+      <p style="color:#4b5563; margin-top:15px; font-size:0.9em;">📍 Déplacement à domicile sur rendez-vous</p>
+      <p style="color:#4b5563; font-size:0.9em;">🔒 Transaction discrète • Paiement en espèces</p>
+    </div>
+
+    <a href="/" style="display:block; text-align:center; margin-top:20px; color:#7c3aed; text-decoration:none;">⬅ Retour</a>
   </div>
 </div>

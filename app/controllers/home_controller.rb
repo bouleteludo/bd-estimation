@@ -20,12 +20,20 @@ class HomeController < ApplicationController
   def scrape
     BedethequeScraper.new.scrape_all
     redirect_to root_path, notice: "Scraping terminé ! #{Bd.count} BD en base."
+  end
+
   def contact
   end
 
-  def send_contact
-    # Ici on traitera l'envoi
-    redirect_to root_path, notice: "Message envoyé !"
-  end
+    def send_contact
+    contact = Contact.create!(
+      name: params[:name],
+      email: params[:email],
+      phone: params[:phone],
+      address: params[:address],
+      message: params[:message]
+    )
+    ContactMailer.estimation_request(contact).deliver_now
+    redirect_to root_path, notice: "✅ Demande envoyée ! Nous vous répondons sous 24h."
   end
 end

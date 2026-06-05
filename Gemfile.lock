@@ -414,6 +414,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
+  mail (~> 2.9)
   nokogiri (~> 1.19)
   propshaft
   puma (>= 5.0)

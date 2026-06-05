@@ -67,3 +67,5 @@ end
 
 gem "httparty", "~> 0.24.2"
 gem "nokogiri", "~> 1.19"
+
+gem "mail", "~> 2.9"
