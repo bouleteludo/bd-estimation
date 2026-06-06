@@ -1,41 +1,24 @@
 <div style="min-height:100vh; background:linear-gradient(135deg, #0f0c29, #302b63, #24243e); font-family:sans-serif; padding:20px;">
   <div style="max-width:900px; margin:20px auto; background:white; border-radius:20px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.4); display:flex; flex-wrap:wrap;">
-    
     <div style="flex:1; min-width:300px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; padding:40px;">
-      <% if @bd.cover_url.present? %>
-        <img src="<%= @bd.cover_url %>" alt="<%= @bd.title %>" style="max-width:100%; max-height:500px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
-      <% else %>
-        <div style="width:250px; height:350px; background:#e5e7eb; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#9ca3af;">Pas d'image</div>
-      <% end %>
+      <div style="width:100%; max-width:350px; height:450px; background:<%= cover_color(@bd) %>; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; font-size:1.3em; text-align:center; padding:20px; border-radius:12px;"><%= @bd.title %></div>
     </div>
-    
     <div style="flex:1; min-width:300px; padding:40px;">
       <h1 style="font-size:1.8em; color:#1e1b4b; margin-bottom:5px;"><%= @bd.title %></h1>
-      <p style="color:#7c3aed; font-weight:bold; font-size:1.1em;"><%= @bd.series %> <%= @bd.volume ? "T#{@bd.volume}" : "" %> • <%= @bd.year %></p>
-      
-      <% if @bd.writer.present? || @bd.illustrator.present? %>
-        <div style="display:flex; gap:20px; margin:15px 0;">
-          <% if @bd.writer.present? %><p style="color:#4b5563;">✍️ <%= @bd.writer %></p><% end %>
-          <% if @bd.illustrator.present? %><p style="color:#4b5563;">🎨 <%= @bd.illustrator %></p><% end %>
+      <p style="color:#7c3aed; font-weight:bold; font-size:1.1em;"><%= @bd.series %> T<%= @bd.volume %> • <%= @bd.year %></p>
+      <p style="color:#4b5563;"><%= @bd.publisher %></p>
+      <% if @bd.condition.present? %>
+        <div style="background:#f8fafc; border-radius:14px; padding:20px; margin:20px 0; border:1px solid #e2e8f0;">
+          <h3 style="color:#334155; margin-bottom:12px;">📋 Détails de l'édition</h3>
+          <p style="color:#475569; font-size:0.95em; line-height:1.6;"><%= @bd.condition %></p>
+          <% if @bd.edition_info.present? %><p style="color:#475569; font-size:0.9em; margin-top:10px;"><strong>Infos :</strong> <%= @bd.edition_info %></p><% end %>
         </div>
       <% end %>
-      
-      <div style="background:#f8fafc; border-radius:14px; padding:20px; margin:20px 0; border:1px solid #e2e8f0;">
-        <h3 style="color:#334155; margin-bottom:12px;">📋 Détails</h3>
-        <p style="color:#475569; font-size:0.95em; line-height:1.6;"><%= @bd.condition %></p>
-        <% if @bd.edition_info.present? %>
-          <p style="color:#475569; font-size:0.95em; line-height:1.6; margin-top:10px;"><strong>Édition :</strong> <%= @bd.edition_info %></p>
-        <% end %>
-        <p style="color:#475569; font-size:0.95em; margin-top:10px;"><strong>Éditeur :</strong> <%= @bd.publisher %></p>
+      <div style="text-align:center; background:linear-gradient(135deg, #7c3aed, #a78bfa); border-radius:14px; padding:30px; margin:20px 0;">
+        <p style="color:#ddd6fe; font-size:0.9em;">Estimation</p>
+        <p style="font-size:3em; font-weight:bold; color:white; margin:0;"><%= @bd.estimated_price || 'Sur demande' %> <%= '€' if @bd.estimated_price %></p>
       </div>
-      
-      <% if @bd.estimated_price %>
-        <div style="text-align:center; background:linear-gradient(135deg, #7c3aed, #a78bfa); border-radius:14px; padding:25px; margin-bottom:20px;">
-          <p style="color:#ddd6fe; font-size:0.9em;">Estimation</p>
-          <p style="font-size:3em; font-weight:bold; color:white; margin:0;"><%= @bd.estimated_price %> €</p>
-        </div>
-      <% end %>
-      
+      <a href="/contact" style="display:block; text-align:center; padding:14px; background:#f59e0b; color:white; border-radius:10px; text-decoration:none; font-weight:bold; margin-bottom:10px;">📩 Demander une estimation</a>
       <a href="javascript:history.back()" style="display:block; text-align:center; padding:14px; background:#f1f5f9; color:#475569; border-radius:10px; text-decoration:none; font-weight:bold; border:1px solid #e2e8f0;">⬅ Retour</a>
     </div>
   </div>

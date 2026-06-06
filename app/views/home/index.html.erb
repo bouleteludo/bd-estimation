@@ -1,53 +1,47 @@
 <div style="min-height:100vh; background:linear-gradient(135deg, #0f0c29, #302b63, #24243e); font-family:sans-serif;">
-  
-  <!-- Hero -->
   <div style="text-align:center; padding:80px 20px 40px;">
     <h1 style="font-size:3em; color:white; margin:0;">📚 Estimation BD</h1>
-    <p style="color:#a5b4fc; font-size:1.3em; margin:20px 0 40px;">Expertise et estimation de votre collection de bandes dessinées</p>
+    <p style="color:#a5b4fc; font-size:1.3em; margin:20px 0 40px;">Expertise de BD, figurines, ex-libris, portfolios • Votre collection vaut peut-être une petite fortune</p>
     <a href="/contact" style="display:inline-block; padding:18px 40px; background:#f59e0b; color:white; border-radius:30px; text-decoration:none; font-size:1.2em; font-weight:bold;">📩 Demander une estimation gratuite</a>
   </div>
-
-  <!-- Galerie BD -->
   <div style="max-width:1200px; margin:0 auto; padding:40px 20px;">
     <h2 style="text-align:center; color:white; font-size:2em; margin-bottom:40px;">Notre catalogue de référence</h2>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:15px;">
       <% Bd.all.each do |bd| %>
-        <div style="background:white; border-radius:12px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
-          <img src="<%= bd.cover_url %>" style="width:100%; height:200px; object-fit:cover;" loading="lazy">
+        <a href="/bd/<%= bd.id %>" style="text-decoration:none; background:white; border-radius:12px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+          <img src="<%= bd.cover_url %>" style="width:100%; height:200px; object-fit:cover;" loading="lazy" onerror="this.parentNode.querySelector('.fallback').style.display='flex'; this.style.display='none'">
+          <div class="fallback" style="width:100%; height:200px; background:<%= cover_color(bd) %>; display:none; align-items:center; justify-content:center; color:white; font-weight:bold; font-size:0.8em; text-align:center; padding:8px;"><%= bd.title.truncate(30) %></div>
           <div style="padding:12px;">
             <h3 style="font-size:0.85em; color:#1e1b4b; margin:0;"><%= bd.title.truncate(25) %></h3>
             <p style="font-size:0.75em; color:#6b7280;"><%= bd.series %></p>
           </div>
-        </div>
+        </a>
       <% end %>
     </div>
   </div>
-
-  <!-- Comment ça marche -->
   <div style="max-width:900px; margin:0 auto; padding:60px 20px; text-align:center;">
     <h2 style="color:white; font-size:2em; margin-bottom:50px;">Comment ça marche ?</h2>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:30px;">
       <div style="background:rgba(255,255,255,0.1); border-radius:16px; padding:30px;">
         <div style="font-size:3em;">📋</div>
         <h3 style="color:white;">1. Décrivez</h3>
-        <p style="color:#c7d2fe;">Remplissez le formulaire avec les détails de votre collection</p>
+        <p style="color:#c7d2fe;">Remplissez le formulaire</p>
       </div>
       <div style="background:rgba(255,255,255,0.1); border-radius:16px; padding:30px;">
         <div style="font-size:3em;">🔍</div>
         <h3 style="color:white;">2. Expertise</h3>
-        <p style="color:#c7d2fe;">Notre équipe analyse vos BD et le marché</p>
+        <p style="color:#c7d2fe;">Analyse de vos BD</p>
       </div>
       <div style="background:rgba(255,255,255,0.1); border-radius:16px; padding:30px;">
         <div style="font-size:3em;">💰</div>
         <h3 style="color:white;">3. Estimation</h3>
-        <p style="color:#c7d2fe;">Recevez une estimation précise sous 24-48h</p>
+        <p style="color:#c7d2fe;">Sous 24-48h</p>
       </div>
     </div>
   </div>
-
-  <!-- Footer -->
   <div style="text-align:center; padding:40px; color:#6b7280;">
-    <p><%= Bd.count %> BD référencées • Estimation professionnelle</p>
+    <p><%= Bd.count %> BD référencées</p>
     <p style="margin-top:20px;"><a href="/contact" style="color:#f59e0b; text-decoration:none; font-size:1.1em;">📩 Demander une estimation</a></p>
+    <p style="margin-top:30px;"><a href="/mentions" style="color:#6b7280; font-size:0.8em; text-decoration:none;">Mentions légales</a></p>
   </div>
 </div>
